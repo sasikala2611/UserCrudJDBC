@@ -1,11 +1,10 @@
-FROM tomcat:9.0
+FROM eclipse-temurin:17-jdk
 
-# Remove default apps
-RUN rm -rf /usr/local/tomcat/webapps/*
+WORKDIR /app
 
-# Copy your WAR file
-COPY target/UserCrudJDBC.jar/usr/local/tomcat/webapps/ROOT.jar
+ARG JAR_FILE=target/*.jar
+COPY ${JAR_FILE} app.jar
 
 EXPOSE 8080
 
-CMD ["catalina.sh", "run"]
+ENTRYPOINT ["java", "-jar", "/app/app.jar"]
